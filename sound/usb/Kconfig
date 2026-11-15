@@ -179,4 +179,3 @@ config SND_BCD2000
 source "sound/usb/line6/Kconfig"
 
 endif	# SND_USB
-
