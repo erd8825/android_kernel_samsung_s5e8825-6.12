@@ -397,3 +397,5 @@ source "drivers/input/touchscreen/himax/hx83xxx_spi/Kconfig"
 source "drivers/input/wacom/Kconfig"
 
 source "drivers/nfc/lsi/Kconfig"
+
+source "drivers/input/misc/hall/Kconfig"
