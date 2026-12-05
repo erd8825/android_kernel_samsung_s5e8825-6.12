@@ -2127,6 +2127,7 @@
 				regulator-max-microvolt = <1800000>;
 				regulator-ramp-delay = <12000>;
 				regulator-initial-mode = <1>;
+				regulator-always-on;
 			};
 
 			l17_reg: LDO17 {
@@ -2135,6 +2136,7 @@
 				regulator-max-microvolt = <850000>;
 				regulator-ramp-delay = <12000>;
 				regulator-initial-mode = <1>;
+				regulator-always-on;
 			};
 
 			l21_reg: LDO21 {
