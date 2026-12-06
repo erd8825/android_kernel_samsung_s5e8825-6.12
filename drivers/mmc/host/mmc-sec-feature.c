@@ -15,12 +15,9 @@
 #include <linux/mmc/mmc.h>
 #include <linux/mmc/card.h>
 
-#include <trace/hooks/mmc.h>
-
-#include "dw_mmc.h"
-#include "dw_mmc-exynos.h"
+#include "dw_mmc-vendor.h"
+#include "dw_mmc-exynos-vendor.h"
 #include "mmc-sec-feature.h"
-#include "../core/queue.h"
 
 struct mmc_sd_sec_device_info sdi;
 
@@ -315,21 +312,6 @@ void sd_sec_detect_interrupt(struct dw_mci *host)
 
 		sd_sec_clear_err_count();
 	}
-}
-
-static void sec_android_mmc_update_mmc_queue(void *data, struct mmc_card *card, struct mmc_queue *mq)
-{
-	struct mmc_host *host = card->host;
-
-	blk_queue_rq_timeout(mq->queue, 20 * HZ);
-
-	if (!host->max_busy_timeout)
-		mq->queue->limits.max_discard_sectors = UINT_MAX;
-}
-
-void mmc_sd_sec_register_vendor_hooks(void)
-{
-	register_trace_android_vh_mmc_update_mmc_queue(sec_android_mmc_update_mmc_queue, NULL);
 }
 
 void sd_sec_set_features(struct platform_device *pdev)

@@ -10,8 +10,6 @@
 
 #include "mmc-sec-misc.h"
 
-#include <trace/hooks/mmc.h>
-
 static int sec_sd_create_sysfs_dev(struct dw_mci *host, const char *group_name)
 {
 	struct device *dev;

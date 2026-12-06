@@ -39,7 +39,6 @@ struct mmc_sec_variant_ops {
 };
 
 void mmc_sec_register_callback(const struct mmc_sec_variant_ops *vops);
-void mmc_sd_sec_register_vendor_hooks(void);
 void sd_sec_set_features(struct platform_device *pdev);
 void sd_sec_detect_interrupt(struct dw_mci *host);
 void sd_sec_check_req_err(struct dw_mci *host, struct mmc_request *mrq);

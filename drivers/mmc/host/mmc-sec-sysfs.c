@@ -13,8 +13,8 @@
 #include <linux/mmc/host.h>
 #include <linux/mmc/mmc.h>
 
-#include "dw_mmc.h"
-#include "dw_mmc-exynos.h"
+#include "dw_mmc-vendor.h"
+#include "dw_mmc-exynos-vendor.h"
 #include "mmc-sec-feature.h"
 #include "mmc-sec-sysfs.h"
 

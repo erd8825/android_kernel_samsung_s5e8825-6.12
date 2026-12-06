@@ -124,13 +124,19 @@ subdir-ccflags-y += $(MMC_DEFS) \
 endif
 
 obj-$(CONFIG_MMC_DW_SAMSUNG) += dw_mmc.o
+ifneq ($(CONFIG_MMC_DW_SAMSUNG),)
+dw_mmc-y := dw_mmc-vendor.o
+endif
 obj-$(CONFIG_MMC_DW_PLTFM_SAMSUNG) += dw_mmc-pltfm.o
+ifneq ($(CONFIG_MMC_DW_PLTFM_SAMSUNG),)
+dw_mmc-pltfm-y := dw_mmc-pltfm-vendor.o
+endif
 ifeq ($(CONFIG_SEC_MMC_FEATURE),m)
 obj-$(CONFIG_MMC_DW_EXYNOS_SAMSUNG)	+= dw_mmc-exynos-samsung.o
-dw_mmc-exynos-samsung-$(CONFIG_MMC_DW_EXYNOS_SAMSUNG)			:= dw_mmc-exynos.o mmc-sec-feature.o mmc-sec-sysfs.o
+dw_mmc-exynos-samsung-$(CONFIG_MMC_DW_EXYNOS_SAMSUNG)			:= dw_mmc-exynos-vendor.o mmc-sec-feature.o mmc-sec-sysfs.o
 else
 obj-$(CONFIG_MMC_DW_EXYNOS_SAMSUNG)	+= dw_mmc-exynos-samsung.o
-dw_mmc-exynos-samsung-$(CONFIG_MMC_DW_EXYNOS_SAMSUNG)			:= dw_mmc-exynos.o
+dw_mmc-exynos-samsung-$(CONFIG_MMC_DW_EXYNOS_SAMSUNG)			:= dw_mmc-exynos-vendor.o
 endif
 # drivers/mmc/host/Makefile
 obj-$(CONFIG_SEC_MMC_FEATURE) += mmc-sec-driver.o
