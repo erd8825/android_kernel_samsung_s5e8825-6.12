@@ -589,7 +589,7 @@ static void s3c2410wdt_gettime(int index)
 	}
 }
 
-#if IS_ENABLED(CONFIG_SEC_DEBUG_BUILT)
+#if IS_ENABLED(CONFIG_SEC_DEBUG_WATCHDOGD_FOOTPRINT)
 static ATOMIC_NOTIFIER_HEAD(s3c2410wdt_ping_notifier);
 
 int s3c2410wdt_register_ping_notifier(struct notifier_block *nb)
@@ -597,7 +597,7 @@ int s3c2410wdt_register_ping_notifier(struct notifier_block *nb)
 	return atomic_notifier_chain_register(&s3c2410wdt_ping_notifier, nb);
 }
 EXPORT_SYMBOL_GPL(s3c2410wdt_register_ping_notifier);
-#endif /* SEC_DEBUG_BUILT */
+#endif /* SEC_DEBUG_WATCHDOGD_FOOTPRINT */
 
 static int s3c2410wdt_keepalive(struct watchdog_device *wdd)
 {
@@ -621,7 +621,7 @@ static int s3c2410wdt_keepalive(struct watchdog_device *wdd)
 				|| system_state == SYSTEM_POWER_OFF))
 		s3c2410wdt_gettime(wdt->cluster);
 
-#if IS_ENABLED(CONFIG_SEC_DEBUG_BUILT)
+#if IS_ENABLED(CONFIG_SEC_DEBUG_WATCHDOGD_FOOTPRINT)
 	if (wdt->cluster == LITTLE_CLUSTER)
 		atomic_notifier_call_chain(&s3c2410wdt_ping_notifier, 0, wdt);
 #endif

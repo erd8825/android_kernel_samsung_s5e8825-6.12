@@ -74,6 +74,7 @@ config SEC_DEBUG_EXCEPTION_SCS
 
 config SEC_DEBUG_WATCHDOGD_FOOTPRINT
 	tristate "store watchdogd footprint"
+	depends on S3C2410_WATCHDOG_EXT
 	default m
 	help
 	  If this config is set, store watchdogd footprint information.
