@@ -15,7 +15,7 @@
 #include <linux/of.h>
 #include "ufs-exynos-perf.h"
 #include "ufs-cal-if.h"
-#include "ufs-exynos.h"
+#include "ufs-exynos-vendor.h"
 #if IS_ENABLED(CONFIG_EXYNOS_CPUPM)
 #include <soc/samsung/exynos-cpupm.h>
 #endif

@@ -21,7 +21,7 @@
 
 #include "ufs-vs-mmio.h"
 #include "ufs-cal-if.h"
-#include "ufs-exynos.h"
+#include "ufs-exynos-vendor.h"
 #include "ufs-exynos-fmp.h"
 #include <trace/hooks/ufshcd.h>
 #ifdef CONFIG_EXYNOS_FMP_FIPS

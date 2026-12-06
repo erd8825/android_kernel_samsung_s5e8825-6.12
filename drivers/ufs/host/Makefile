@@ -22,7 +22,7 @@ subdir-ccflags-y += $(UFS_DEFS) \
 endif
 
 obj-$(CONFIG_SCSI_UFS_SAMSUNG)	+= ufs-exynos-core.o
-ufs-exynos-core-$(CONFIG_SCSI_UFS_SAMSUNG) += ufs-exynos.o \
+ufs-exynos-core-$(CONFIG_SCSI_UFS_SAMSUNG) += ufs-exynos-vendor.o \
 			s5e8825/ufs-cal-if.o
 ufs-exynos-core-$(CONFIG_SCSI_UFS_PERF) += ufs-exynos-perf.o ufs-exynos-perf-v1.o
 ufs-exynos-core-$(CONFIG_SCSI_UFS_DBG) += ufs-exynos-dbg.o
@@ -40,7 +40,7 @@ subdir-ccflags-y += $(UFS_DEFS) \
 endif
 
 obj-$(CONFIG_SCSI_UFS_SAMSUNG) += ufs-exynos-core.o
-ufs-exynos-core-$(CONFIG_SCSI_UFS_SAMSUNG) += ufs-exynos.o \
+ufs-exynos-core-$(CONFIG_SCSI_UFS_SAMSUNG) += ufs-exynos-vendor.o \
 					s5e8825/ufs-cal-if.o
 ufs-exynos-core-$(CONFIG_SCSI_UFS_PERF) += ufs-exynos-perf.o ufs-exynos-perf-v1.o ufs-exynos-gear.o
 ufs-exynos-core-$(CONFIG_SCSI_UFS_DBG) += ufs-exynos-dbg.o

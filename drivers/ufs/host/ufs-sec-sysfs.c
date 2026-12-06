@@ -16,7 +16,7 @@
 #include <linux/sbitmap.h>
 #include <scsi/scsi_device.h>
 
-#include "ufs-exynos.h"
+#include "ufs-exynos-vendor.h"
 
 /* sec specific vendor sysfs nodes */
 struct device *sec_ufs_node_dev;

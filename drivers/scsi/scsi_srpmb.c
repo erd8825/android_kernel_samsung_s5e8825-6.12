@@ -33,7 +33,7 @@
 
 #include <ufs/ufshcd.h>
 #include "ufs-cal-if.h"
-#include "ufs-exynos.h"
+#include "ufs-exynos-vendor.h"
 
 #include "scsi_srpmb.h"
 
