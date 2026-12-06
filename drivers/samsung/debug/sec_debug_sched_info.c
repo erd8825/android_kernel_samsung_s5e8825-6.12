@@ -70,7 +70,7 @@ static void secdbg_scin_show_sched_info(unsigned int cpu, int count)
 		offset += scnprintf(buf + offset, PRINT_LINE_MAX - offset, "[%d]<", task->pid);
 	}
 
-	pr_auto(ASL5, "%s\n", buf);
+	pr_emerg("%s\n", buf);
 }
 
 static struct list_head *__create_busy_info(struct task_log *task, unsigned long long residency)
@@ -273,7 +273,7 @@ static int secdbg_scin_show_busy_task(unsigned int cpu, unsigned long long durat
 	}
 
 	/* This needs runqueues with EXPORT_SYMBOL */
-	pr_auto(ASL5, "CPU%u [CFS util_avg:%lu load_avg:%lu nr_running:%u][RT rt_nr_running:%u][avg_rt util_avg:%lu]\n",
+	pr_emerg("CPU%u [CFS util_avg:%lu load_avg:%lu nr_running:%u][RT rt_nr_running:%u][avg_rt util_avg:%lu]\n",
 		cpu, cpu_rq(cpu)->cfs.avg.util_avg, cpu_rq(cpu)->cfs.avg.load_avg, cpu_rq(cpu)->cfs.nr_running,
 		cpu_rq(cpu)->rt.rt_nr_running, cpu_rq(cpu)->avg_rt.util_avg);
 
@@ -310,7 +310,7 @@ static int secdbg_scin_show_busy_task(unsigned int cpu, unsigned long long durat
 			break;
 	}
 
-	pr_auto(ASL5, "%s\n", buf);
+	pr_emerg("%s\n", buf);
 
 	info = list_first_entry(list, struct busy_info, node);
 	main_busy_tsk = info->tsk;
@@ -364,7 +364,7 @@ static void secdbg_scin_show_inflight_worker(unsigned int cpu, struct task_struc
 	dbg_snapshot_set_item_enable("log_kevents", true);
 
 	if (log_count)
-		pr_auto(ASL5, "%s\n", buf);
+		pr_emerg("%s\n", buf);
 
 }
 

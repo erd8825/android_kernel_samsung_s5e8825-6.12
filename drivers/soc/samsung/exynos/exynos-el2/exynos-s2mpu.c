@@ -195,7 +195,7 @@ static irqreturn_t exynos_s2mpu_irq_handler_thread(int irq, void *dev_id)
 
 	spin_lock_irqsave(&s2mpu_lock, flags);
 
-	pr_auto(ASL4, "===============[S2MPU FAULT DETECTION]===============\n");
+	pr_emerg("===============[S2MPU FAULT DETECTION]===============\n");
 
 	/* find right irq index */
 	for (irq_idx = 0; irq_idx < data->irqcnt; irq_idx++) {
@@ -204,11 +204,11 @@ static irqreturn_t exynos_s2mpu_irq_handler_thread(int irq, void *dev_id)
 	}
 
 	pr_info("\n");
-	pr_auto(ASL4, "  > Fault Instance : %s\n", s2mpu_list[irq_idx]);
+	pr_emerg("  > Fault Instance : %s\n", s2mpu_list[irq_idx]);
 
 	cnt = data->fault_info[irq_idx].fault_cnt;
 
-	pr_auto(ASL4, "  > Fault Count : %d\n", cnt);
+	pr_emerg("  > Fault Count : %d\n", cnt);
 	pr_info("\n");
 
 	if (cnt == 0) {
@@ -230,20 +230,20 @@ static irqreturn_t exynos_s2mpu_irq_handler_thread(int irq, void *dev_id)
 		ctx = info->context;
 		fault_blacklist_owner = info->blacklist_owner;
 
-		pr_auto(ASL4, "=====================================================\n");
+		pr_emerg("=====================================================\n");
 		pr_info("\n");
 
 		if (!strncmp(subsystem_list[fault_subsys_idx],
 			     "DEFAULT",
 			     EXYNOS_MAX_SUBSYSTEM_NAME_LEN)) {
-			pr_auto(ASL4, "  - Fault Subsystem/IP\t: %s\n",
+			pr_emerg("  - Fault Subsystem/IP\t: %s\n",
 					s2mpu_list[irq_idx]);
 		} else {
-			pr_auto(ASL4, "  - Fault Subsystem\t: %s\n",
+			pr_emerg("  - Fault Subsystem\t: %s\n",
 					subsystem_list[fault_subsys_idx]);
 		}
 
-		pr_auto(ASL4, "  - Fault Address\t\t: %#lx\n",
+		pr_emerg("  - Fault Address\t\t: %#lx\n",
 				addr_high ?
 				(addr_high << 32) | addr_low :
 				addr_low);
@@ -262,25 +262,25 @@ static irqreturn_t exynos_s2mpu_irq_handler_thread(int irq, void *dev_id)
 		}
 
 		if (fault_type == FAULT_TYPE_MPTW_ACCESS_FAULT) {
-			pr_auto(ASL4, "  - Fault Type\t\t\t: %s\n",
+			pr_emerg("  - Fault Type\t\t\t: %s\n",
 					"Memory protection table walk access fault");
 		} else if (fault_type == FAULT_TYPE_AP_FAULT) {
-			pr_auto(ASL4, "  - Fault Type\t\t\t: %s\n",
+			pr_emerg("  - Fault Type\t\t\t: %s\n",
 					"Access Permission fault");
 		} else if (fault_type == FAULT_TYPE_CONTEXT_FAULT) {
-			pr_auto(ASL4, "  - Fault Type\t\t\t: %s\n",
+			pr_emerg("  - Fault Type\t\t\t: %s\n",
 					"Context fault");
 		} else {
-			pr_auto(ASL4, "  - Fault Type\t\t\t: %s, Num[%#x]\n",
+			pr_emerg("  - Fault Type\t\t\t: %s, Num[%#x]\n",
 					"Anonymous type", fault_type);
 		}
 
-		pr_auto(ASL4, "  - Fault Direction\t: %s\n",
+		pr_emerg("  - Fault Direction\t: %s\n",
 				fault_rw ? "WRITE" : "READ");
-		pr_auto(ASL4, "  - Fault VID\t\t\t: %d\n", fault_vid);
-		pr_auto(ASL4, "  - Fault RW Length\t: %#x\n", len);
-		pr_auto(ASL4, "  - Fault AxID\t\t: %#x\n", axid);
-		pr_auto(ASL4, "  - Fault Context\t: CONTEXT%d_VID[%d] / %s\n",
+		pr_emerg("  - Fault VID\t\t\t: %d\n", fault_vid);
+		pr_emerg("  - Fault RW Length\t: %#x\n", len);
+		pr_emerg("  - Fault AxID\t\t: %#x\n", axid);
+		pr_emerg("  - Fault Context\t: CONTEXT%d_VID[%d] / %s\n",
 				(ctx >> S2MPU_CONTEXT_VID_SHIFT) &
 				S2MPU_CONTEXT_VID_MASK,
 				(ctx >> S2MPU_CONTEXT_VID_SHIFT) &
@@ -327,7 +327,7 @@ static irqreturn_t exynos_s2mpu_irq_handler_thread(int irq, void *dev_id)
 		data->notifier_flag[fault_subsys_idx] = S2MPU_NOTIFIER_SET;
 	}
 
-	pr_auto(ASL4, "=====================================================\n");
+	pr_emerg("=====================================================\n");
 
 	spin_unlock_irqrestore(&s2mpu_lock, flags);
 

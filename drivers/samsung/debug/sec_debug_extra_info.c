@@ -1394,7 +1394,7 @@ static void android_rvh_do_sea(void *data,
 		secdbg_exin_set_esr(esr);
 	} else {
 		if (IS_ENABLED(CONFIG_SEC_DEBUG_FAULT_MSG_ADV))
-			pr_auto(ASL1, "current->group_leader: [%s:%5d]\n",
+			pr_emerg("current->group_leader: [%s:%5d]\n",
 				current->group_leader->comm,
 				current->group_leader->pid);
 	}

@@ -92,8 +92,8 @@ static int secdbg_base_die_handler(struct notifier_block *nb,
 		lr = regs->regs[30];
 
 	if (IS_ENABLED(CONFIG_SEC_DEBUG_PRINT_PCLR)) {
-		pr_auto(ASL5, "PC is at %pS\n", (void *)(regs)->pc);
-		pr_auto(ASL5, "LR is at %pS\n",
+		pr_emerg("PC is at %pS\n", (void *)(regs)->pc);
+		pr_emerg("LR is at %pS\n",
 			user_mode(regs) ?
 				(void *)lr :
 				(void *)ptrauth_strip_kernel_insn_pac(lr));
@@ -147,7 +147,7 @@ static struct notifier_block nb_die_block = {
 static int ubsan_trap_handler(struct pt_regs *regs, unsigned long esr)
 {
 	if (IS_ENABLED(CONFIG_SEC_DEBUG_FAULT_MSG_ADV))
-		pr_auto(ASL1, "UBSAN Trap: Out-of-bounds (0x%lx)\n", esr);
+		pr_emerg("UBSAN Trap: Out-of-bounds (0x%lx)\n", esr);
 
 	/* make kernel panic */
 	return DBG_HOOK_ERROR;

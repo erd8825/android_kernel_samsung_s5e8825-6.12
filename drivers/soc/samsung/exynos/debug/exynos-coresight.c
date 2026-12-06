@@ -197,7 +197,7 @@ static int exynos_cs_lockup_handler(struct notifier_block *nb,
 		return 0;
 	}
 
-	pr_auto(ASL5, "CPU[%d] saved pc value\n", *cpu);
+	pr_emerg("CPU[%d] saved pc value\n", *cpu);
 	for (iter = 0; iter < ITERATION; iter++) {
 		if (!is_exynos_cpu_power_on(*cpu)) {
 			dev_err(ecs_info->dev, "POWER OFF\n");
@@ -208,7 +208,7 @@ static int exynos_cs_lockup_handler(struct notifier_block *nb,
 			continue;
 
 		val = exynos_cs_pc[*cpu][iter].pc;
-		pr_auto(ASL5, "      0x%016zx : %pS\n", val, (void *)val);
+		pr_emerg("      0x%016zx : %pS\n", val, (void *)val);
 	}
 
 	return 0;

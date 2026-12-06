@@ -233,15 +233,15 @@ static int exynos_pd_power_off(struct generic_pm_domain *genpd)
 	ret = pd->pd_control(pd->cal_pdid, 0);
 	if (unlikely(ret)) {
 		if (ret == -4) {
-			pr_auto(ASL1, EXYNOS_PD_PREFIX "Timed out during %s  power off! -> forced power off\n", genpd->name);
+			pr_emerg(EXYNOS_PD_PREFIX "Timed out during %s  power off! -> forced power off\n", genpd->name);
 			exynos_pd_prepare_forced_off(pd);
 			ret = pd->pd_control(pd->cal_pdid, 0);
 			if (unlikely(ret)) {
-				pr_auto(ASL1, EXYNOS_PD_PREFIX "%s occur error at power off!\n", genpd->name);
+				pr_emerg(EXYNOS_PD_PREFIX "%s occur error at power off!\n", genpd->name);
 				goto acc_unlock;
 			}
 		} else {
-			pr_auto(ASL1, EXYNOS_PD_PREFIX "%s occur error at power off!\n", genpd->name);
+			pr_emerg(EXYNOS_PD_PREFIX "%s occur error at power off!\n", genpd->name);
 			goto acc_unlock;
 		}
 	}

@@ -99,7 +99,7 @@ void secdbg_softdog_show_info(void)
 		unsigned long last_queued_nsec = do_div(last_queued, 1000000000);
 
 
-		pr_auto(ASL5, "[SOFTDOG] %s:%d %c(%u) last_arrival:%5lu.%06lus last_queued:%5lu.%06lus\n",
+		pr_emerg("[SOFTDOG] %s:%d %c(%u) last_arrival:%5lu.%06lus last_queued:%5lu.%06lus\n",
 			p->comm, p->pid, get_state(p), READ_ONCE(p->__state),
 			(unsigned long)last_arrival, last_arrival_nsec / 1000,
 			(unsigned long)last_queued, last_queued_nsec / 1000);
@@ -111,7 +111,7 @@ void secdbg_softdog_show_info(void)
 			__show_callstack(p);
 		}
 	} else {
-		pr_auto(ASL5, "[SOFTDOG] Init task not exist!\n");
+		pr_emerg("[SOFTDOG] Init task not exist!\n");
 	}
 }
 EXPORT_SYMBOL_GPL(secdbg_softdog_show_info);

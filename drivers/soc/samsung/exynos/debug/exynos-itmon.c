@@ -1325,15 +1325,13 @@ static void itmon_collect_errnode(struct itmon_dev *itmon,
 		/* Only NOT S-Node is able to make log to registers */
 		break;
 	default:
-		pr_auto(ASL3,
-			"Unknown Error - node:%s offset:%u\n", node->name, offset);
+		pr_emerg("Unknown Error - node:%s offset:%u\n", node->name, offset);
 		break;
 	}
 
 	new_data = kzalloc(sizeof(struct itmon_tracedata), GFP_ATOMIC);
 	if (!new_data) {
-		pr_auto(ASL3,
-			"failed to kmalloc for %s node %x offset\n",
+		pr_emerg("failed to kmalloc for %s node %x offset\n",
 			node->name, offset);
 		return;
 	}

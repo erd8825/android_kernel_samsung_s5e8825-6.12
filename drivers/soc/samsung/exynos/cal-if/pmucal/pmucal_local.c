@@ -120,7 +120,7 @@ int pmucal_local_enable(unsigned int pd_id)
 
 err_out:
 	if (pd_id < pmucal_pd_list_size)
-		pr_auto(ASL1, "%s occur error at power on!\n", pmucal_pd_list[pd_id].name);
+		pr_emerg("%s occur error at power on!\n", pmucal_pd_list[pd_id].name);
 	dump_stack();
 	msleep(1000);
 	dbg_snapshot_expire_watchdog();
@@ -199,7 +199,7 @@ int pmucal_local_disable(unsigned int pd_id)
 
 err_out:
 	if (pd_id < pmucal_pd_list_size)
-		pr_auto(ASL1, "%s occur error at power off!\n", pmucal_pd_list[pd_id].name);
+		pr_emerg("%s occur error at power off!\n", pmucal_pd_list[pd_id].name);
 	dump_stack();
 	msleep(1000);
 	dbg_snapshot_expire_watchdog();

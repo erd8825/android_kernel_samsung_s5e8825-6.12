@@ -899,7 +899,7 @@ output_cont:
 		if (msg_serr[0] || msg_er[0] || msg_addr[0] || msg_misc[0])
 			msg_delimiter = "/";
 
-		pr_auto(ASL6, "ECC CPU%u %s %s%s%s%s%s%s%s%s%s\n",
+		pr_emerg("ECC CPU%u %s %s%s%s%s%s%s%s%s%s\n",
 				raw_smp_processor_id(),
 				msg_selstatus,
 				msg_overflow, msg_uncorrected, msg_deferred, msg_corrected,
@@ -1464,7 +1464,7 @@ do {										\
 	u64 lo, hi;								\
 	lo = read_sysreg_s(SYS_ ## k ## KEYLO_EL1);				\
 	hi = read_sysreg_s(SYS_ ## k ## KEYHI_EL1);				\
-	pr_auto(ASL1, #k "KEY_EL1: REG %016llx::%016llx, USER %016lx::%016lx, KERN %016lx::%016lx\n", \
+	pr_emerg(#k "KEY_EL1: REG %016llx::%016llx, USER %016lx::%016lx, KERN %016lx::%016lx\n", \
 		hi, lo, (uk).hi, (uk).lo, (kk).hi, (kk).lo);			\
 } while (0)
 
@@ -1473,7 +1473,7 @@ do {										\
 	u64 lo, hi;								\
 	lo = read_sysreg_s(SYS_ ## k ## KEYLO_EL1);				\
 	hi = read_sysreg_s(SYS_ ## k ## KEYHI_EL1);				\
-	pr_auto(ASL1, #k "KEY_EL1: REG %016llx::%016llx, USER %016lx::%016lx\n",		\
+	pr_emerg(#k "KEY_EL1: REG %016llx::%016llx, USER %016lx::%016lx\n",		\
 		hi, lo, (uk).hi, (uk).lo);					\
 } while (0)
 

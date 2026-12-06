@@ -216,10 +216,10 @@ static void secdbg_display_slab_cache_info(void)
 	freelist = c->freelist;
 
 	if (!check_valid_pointer(s, c->slab, freelist)) {
-		pr_auto(ASL1, "x%d is %s slab cache\n", slab_cache_reg, s->name);
-		pr_auto(ASL1, "Freelist was corrupted to %px\n", freelist);
+		pr_emerg("x%d is %s slab cache\n", slab_cache_reg, s->name);
+		pr_emerg("Freelist was corrupted to %px\n", freelist);
 		obj_count = secdbg_slab_info_get_candidate(s, c, freelist, buf);
-		pr_auto(ASL1, "Candidate(%d of %d) :%s", obj_count, c->slab->objects, buf);
+		pr_emerg("Candidate(%d of %d) :%s", obj_count, c->slab->objects, buf);
 
 	} else {
 		pr_info("x%d is %s slab cache\n", slab_cache_reg, s->name);

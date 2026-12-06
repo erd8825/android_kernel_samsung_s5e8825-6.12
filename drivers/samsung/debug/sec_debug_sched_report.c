@@ -49,7 +49,7 @@ do {										\
 	}									\
 } while (0)
 
-#define print_sched_report(buf) (enable_auto_comment ? pr_auto(ASL3, "%s\n", buf) : pr_info("%s\n", buf))
+#define print_sched_report(buf) (enable_auto_comment ? pr_emerg("%s\n", buf) : pr_info("%s\n", buf))
 
 #define is_valid_task(data) (data->pid == data->tsk->pid \
 		&& !strcmp(data->task_comm, data->tsk->comm) \

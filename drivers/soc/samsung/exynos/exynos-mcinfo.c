@@ -85,14 +85,14 @@ static irqreturn_t exynos_mc_irq_handler(int irq, void *p)
 		tmp = __raw_readl(data->base[i])
 			<< (31 - data->bit_array[0] - data->bit_array[1])
 			>> (31 - data->bit_array[1]);
-		pr_auto(ASL5, "[SW Trip] HwTempRange#%d: 0x%x\n", i, tmp);
+		pr_emerg("[SW Trip] HwTempRange#%d: 0x%x\n", i, tmp);
 		if (tmp >= data->reset_cond)
 			hot_flag = true;
 	}
 
 	if (hot_flag) {
 		if (data->ambient_status)
-			pr_auto(ASL5, "[SW Trip] Memory temperature is too high (irqnum: %d)\n", irq);
+			pr_emerg("[SW Trip] Memory temperature is too high (irqnum: %d)\n", irq);
 		else
 			panic("[SW Trip] Memory temperature is too high (irqnum: %d)\n", irq);
 

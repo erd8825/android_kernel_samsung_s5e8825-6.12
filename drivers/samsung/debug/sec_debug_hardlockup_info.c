@@ -262,7 +262,7 @@ static void secdbg_hardlockup_print_freq(int domain, unsigned long *freq_idx)
 	}
 
 	if (domain < MAX_PR_AUTO)
-		pr_auto(ASL3, "%s\n", buf);
+		pr_emerg("%s\n", buf);
 	else
 		pr_info("%s\n", buf);
 }
@@ -365,7 +365,7 @@ static void secdbg_hardlockup_show_info(struct hardlockup_info *hl_info)
 		break;
 	}
 
-	pr_auto(ASL3, "%s\n", buf);
+	pr_emerg("%s\n", buf);
 	secdbg_exin_set_hardlockup_data(buf);
 }
 
@@ -395,7 +395,7 @@ static void secdbg_hardlockup_print_ehld_type(void)
 	if (is_alive)
 		offset += scnprintf(buf + offset, PRINT_LINE_MAX - offset, " ALL CORE NOT DETECTED");
 
-	pr_auto(ASL1, "%s\n", buf);
+	pr_emerg("%s\n", buf);
 	secdbg_exin_set_hardlockup_ehld(hl_info->ehld_type, cpu);
 }
 

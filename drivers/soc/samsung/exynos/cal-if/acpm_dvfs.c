@@ -134,11 +134,11 @@ int exynos_acpm_set_volt_margin(unsigned int id, int volt)
 	vclk = cmucal_get_node(id);
 	if (vclk) {
 		if (volt == 0)
-			pr_auto(ASL5, "%s: [%s] margin unset\n", __func__, vclk->name);
+			pr_emerg("%s: [%s] margin unset\n", __func__, vclk->name);
 		else if (volt >= -100 && volt <= 100)
-			pr_auto(ASL5, "%s: [%s] margin %d %%\n", __func__, vclk->name, volt);
+			pr_emerg("%s: [%s] margin %d %%\n", __func__, vclk->name, volt);
 		else
-			pr_auto(ASL5, "%s: [%s] margin %d uV\n", __func__, vclk->name, volt);
+			pr_emerg("%s: [%s] margin %d uV\n", __func__, vclk->name, volt);
 	}
 
 	return ret;
