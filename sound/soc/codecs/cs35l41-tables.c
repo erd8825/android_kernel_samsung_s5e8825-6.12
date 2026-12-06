@@ -14,7 +14,7 @@
  *
  */
 
-#include "cs35l41.h"
+#include "cs35l41-vendor.h"
 
 const struct reg_default cs35l41_reg[CS35L41_MAX_CACHE_REG] = {
 	{CS35L41_TEST_KEY_CTL,			0x00000000},

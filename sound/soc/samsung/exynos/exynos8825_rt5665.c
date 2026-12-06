@@ -34,7 +34,7 @@
 #endif
 
 #if IS_ENABLED(CONFIG_SND_SOC_RT5665_MX)
-#include "../../codecs/rt5665.h"
+#include "../../codecs/rt5665-vendor.h"
 #include "../../codecs/rt5665_sysfs_cb.h"
 #endif
 

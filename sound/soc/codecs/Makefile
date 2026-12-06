@@ -824,10 +824,16 @@ obj-$(CONFIG_SND_SOC_LPASS_TX_MACRO)	+= snd-soc-lpass-tx-macro.o
 obj-$(CONFIG_SND_SOC_SIMPLE_MUX)	+= snd-soc-simple-mux.o
 
 # SPDX-License-Identifier: GPL-2.0
-snd-soc-cs35l41-i2c-objs := cs35l41-i2c.o cs35l41.o cs35l41-tables.o
-snd-soc-cs35l41-spi-objs := cs35l41-spi.o cs35l41.o cs35l41-tables.o
+ifneq ($(CONFIG_SND_SOC_CS35L41_I2C_E),)
+snd-soc-cs35l41-i2c-y := cs35l41-i2c-vendor.o cs35l41-vendor.o cs35l41-tables.o
+endif
+ifneq ($(CONFIG_SND_SOC_CS35L41_SPI_E),)
+snd-soc-cs35l41-spi-y := cs35l41-spi-vendor.o cs35l41-vendor.o cs35l41-tables.o
+endif
 
-snd-soc-wm-adsp-objs := wm_adsp.o
+ifneq ($(CONFIG_SND_SOC_CS35L41_E),)
+snd-soc-wm-adsp-y := wm_adsp-vendor.o
+endif
 
 obj-$(CONFIG_SND_SOC_CS35L41_I2C_E)	+= snd-soc-cs35l41-i2c.o
 obj-$(CONFIG_SND_SOC_CS35L41_SPI_E)	+= snd-soc-cs35l41-spi.o
@@ -836,8 +842,12 @@ obj-$(CONFIG_SND_SOC_ABOX_WM_ADSP)	+= snd-soc-wm-adsp.o
 
 # SPDX-License-Identifier: GPL-2.0
 
-snd-soc-rl6231-objs := rl6231.o
-snd-soc-rt5665-objs := rt5665.o rt5665_sysfs_cb.o
+ifneq ($(CONFIG_SND_SOC_RL6231_MX),)
+snd-soc-rl6231-y := rl6231-vendor.o
+endif
+ifneq ($(CONFIG_SND_SOC_RT5665_MX),)
+snd-soc-rt5665-y := rt5665-vendor.o rt5665_sysfs_cb.o
+endif
 snd-soc-rt5691-objs := rt5691.o rt5691_sysfs_cb.o
 snd-soc-fs1816-objs := fs1816.o
 

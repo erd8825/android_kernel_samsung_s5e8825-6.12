@@ -15,7 +15,7 @@
 #include <sound/jack.h>
 #include <sound/samsung/sec_audio_sysfs.h>
 
-#include "rt5665.h"
+#include "rt5665-vendor.h"
 #include "rt5665_sysfs_cb.h"
 
 static struct snd_soc_component *rt5665_component;
