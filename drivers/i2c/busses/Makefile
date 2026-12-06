@@ -160,4 +160,9 @@ obj-$(CONFIG_I2C_VIRTIO)	+= i2c-virtio.o
 
 ccflags-$(CONFIG_I2C_DEBUG_BUS) := -DDEBUG
 
+ifneq ($(CONFIG_I2C_EXYNOS5_EXT),)
 obj-$(CONFIG_I2C_EXYNOS5_EXT) += i2c-exynos5.o
+i2c-exynos5-y := i2c-exynos5-vendor.o
+else
+obj-$(CONFIG_I2C_EXYNOS5) += i2c-exynos5.o
+endif
