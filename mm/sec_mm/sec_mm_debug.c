@@ -17,7 +17,6 @@
 #include <trace/events/samsung.h>
 #include <trace/hooks/dmabuf.h>
 #include <trace/hooks/mm.h>
-#include <trace/hooks/psi.h>
 
 DEFINE_RATELIMIT_STATE(dump_tasks_rs, 5 * HZ, 1);
 #ifdef CONFIG_SEC_MM_DUMP_DMABUF_TASKS
@@ -147,18 +146,6 @@ static void sec_mm_meminfo(void *data, struct seq_file *m)
 		show_val_meminfo(m, "DmaHeapPool", dma_heap_pool_size_kb);
 }
 
-#define WINDOW_MIN_NS 1000000000 /* 1s */
-#define THRESHOLD_MIN_NS 100000000 /* 100ms */
-
-static void sec_mm_psi_monitor(void *data,
-		struct psi_trigger *t, u64 now, u64 growth)
-{
-	if (t->win.size >= WINDOW_MIN_NS && t->threshold >= THRESHOLD_MIN_NS)
-		printk_deferred("psi: %s %llu %llu %d %llu %llu\n",
-				"update_triggers", now, t->last_event_time,
-				t->state, t->threshold, growth);
-}
-
 static void sec_mm_warn_alloc_show_mem_bypass(void *data, bool *bypass)
 {
 	static DEFINE_RATELIMIT_STATE(show_mem_rs, HZ, 1);
@@ -209,7 +196,6 @@ void init_sec_mm_debug(void)
 	register_trace_android_vh_page_cache_readahead_end(
 			sec_mm_page_cache_readahead_end, NULL);
 	register_trace_android_vh_meminfo_proc_show(sec_mm_meminfo, NULL);
-	register_trace_android_vh_psi_update_triggers(sec_mm_psi_monitor, NULL);
 	register_trace_android_vh_warn_alloc_show_mem_bypass(
 			sec_mm_warn_alloc_show_mem_bypass, NULL);
 	register_trace_android_vh_warn_alloc_tune_ratelimit(
@@ -242,8 +228,6 @@ void exit_sec_mm_debug(void)
 			sec_mm_page_cache_readahead_end, NULL);
 	unregister_trace_android_vh_show_mem(sec_mm_show_mem, NULL);
 	unregister_trace_android_vh_meminfo_proc_show(sec_mm_meminfo, NULL);
-	unregister_trace_android_vh_psi_update_triggers(
-			sec_mm_psi_monitor, NULL);
 	unregister_trace_android_vh_warn_alloc_show_mem_bypass(
 			sec_mm_warn_alloc_show_mem_bypass, NULL);
 	unregister_trace_android_vh_warn_alloc_tune_ratelimit(
