@@ -7,7 +7,6 @@
 
 menuconfig SEC_DEBUG
 	tristate "Enable Samsung Debugging features"
-	default m
 
 if SEC_DEBUG
 
