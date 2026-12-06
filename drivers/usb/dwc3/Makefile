@@ -44,6 +44,9 @@ endif
 
 obj-$(CONFIG_USB_DWC3_AM62)		+= dwc3-am62.o
 obj-$(CONFIG_USB_DWC3_OMAP)		+= dwc3-omap.o
+ifeq ($(CONFIG_USB_DWC3_EXYNOS_MODULE),)
+obj-$(CONFIG_USB_DWC3_EXYNOS)		+= dwc3-exynos.o
+endif
 obj-$(CONFIG_USB_DWC3_PCI)		+= dwc3-pci.o
 obj-$(CONFIG_USB_DWC3_HAPS)		+= dwc3-haps.o
 obj-$(CONFIG_USB_DWC3_KEYSTONE)		+= dwc3-keystone.o
@@ -64,7 +67,7 @@ subdir-ccflags-y += $(USB_HDRS)
 subdir-ccflags-y += $(USB_LDRS)
 endif
 obj-$(CONFIG_USB_DWC3_EXYNOS_MODULE)		+= dwc3-exynos-usb.o
-dwc3-exynos-usb-y			+= dwc3-exynos.o
+dwc3-exynos-usb-y			+= dwc3-exynos-vendor.o
 dwc3-exynos-usb-y			+= dwc3-exynos-otg.o
 dwc3-exynos-usb-y			+= dwc3_kret_ops.o
 ifneq ($(CONFIG_USB_EXYNOS_TPMON_MODULE),)
