@@ -563,27 +563,6 @@ static void dma_heap_add_exception_area(void)
 	}
 }
 
-static void hpa_has_unmovable_pages_bypass_handler(void *data, unsigned long start_pfn,
-		unsigned long end_pfn, int migratetype, bool *bypass)
-{
-	*bypass = true;
-}
-
-static void hpa_alloc_contig_range_skip_lru_handler(void *data, unsigned long start_pfn,
-		unsigned long end_pfn, int migratetype, gfp_t gfp_mask, bool *skip_lru_cache)
-{
-	if (gfp_mask & __GFP_NORETRY)
-		*skip_lru_cache = true;
-}
-
-static void dma_heap_hpa_vh_init(void)
-{
-	register_trace_android_vh_has_unmovable_pages_bypass(
-			hpa_has_unmovable_pages_bypass_handler, NULL);
-	register_trace_android_vh_alloc_contig_range_skip_lru(
-			hpa_alloc_contig_range_skip_lru_handler, NULL);
-}
-
 struct kobject *samsung_dma_heap_kobj;
 
 static int __init samsung_dma_heap_init(void)
@@ -633,7 +612,6 @@ static int __init samsung_dma_heap_init(void)
 	dma_heap_add_exception_area();
 	dma_heap_debug_init();
 	dmabuf_container_init();
-	dma_heap_hpa_vh_init();
 
 	return 0;
 
