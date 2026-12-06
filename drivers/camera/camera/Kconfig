@@ -53,6 +53,7 @@ config PABLO_KUNIT_TEST
 # source "drivers/media/platform/exynos/camera/ischain/Kconfig"
 config PABLO_V8_1_0
 	bool "Use PABLO v8.1.0"
+	depends on VIDEO_EXYNOS_PABLO_ISP
 	depends on SOC_EXYNOS9830
 	default y
 	select EXYNOS_DEVICE_MIPI_CSIS_VER4
@@ -68,6 +69,7 @@ config PABLO_V8_1_0
 
 config PABLO_V8_10_0
 	bool "Use PABLO v8.10.0"
+	depends on VIDEO_EXYNOS_PABLO_ISP
 	depends on SOC_EXYNOS9630
 	default y
 	select EXYNOS_DEVICE_MIPI_CSIS_VER4
@@ -83,6 +85,7 @@ config PABLO_V8_10_0
 
 config PABLO_V8_20_0
 	bool "Use PABLO v8.20.0"
+	depends on VIDEO_EXYNOS_PABLO_ISP
 	depends on SOC_EXYNOS3830
 	default y
 	select EXYNOS_DEVICE_MIPI_CSIS_VER4
@@ -96,6 +99,7 @@ config PABLO_V8_20_0
 
 config PABLO_V9_1_0
 	bool "Use PABLO v9.1.0"
+	depends on VIDEO_EXYNOS_PABLO_ISP
 	depends on SOC_EXYNOS2100
 	default y
 	select EXYNOS_DEVICE_MIPI_CSIS_VER4
@@ -115,6 +119,7 @@ config PABLO_V9_1_0
 
 config PABLO_V9_10_0
 	bool "Use PABLO v9.10.0"
+	depends on VIDEO_EXYNOS_PABLO_ISP
 	depends on SOC_S5E9815
 	default y
 	select EXYNOS_DEVICE_MIPI_CSIS_VER4
@@ -134,6 +139,7 @@ config PABLO_V9_10_0
 
 config PABLO_V10_0_0
 	bool "Use PABLO v10.0.0"
+	depends on VIDEO_EXYNOS_PABLO_ISP
 	depends on SOC_S5E9925_EVT0
 	default y
 	select EXYNOS_DEVICE_MIPI_CSIS_VER4
@@ -158,6 +164,7 @@ config PABLO_V10_0_0
 
 config PABLO_V10_1_0
 	bool "Use PABLO v10.1.0"
+	depends on VIDEO_EXYNOS_PABLO_ISP
 	depends on SOC_S5E9925
 	depends on !SOC_S5E9925_EVT0
 	default y
@@ -183,6 +190,7 @@ config PABLO_V10_1_0
 
 config PABLO_V10_20_0
 	bool "Use PABLO v10.20.0"
+	depends on VIDEO_EXYNOS_PABLO_ISP
 	depends on SOC_S5E8825
 	default y
 	select EXYNOS_DEVICE_MIPI_CSIS_VER4

@@ -640,11 +640,15 @@ static DEVICE_ATTR(rear_flash, S_IRUSR|S_IWUSR|S_IRGRP|S_IWGRP|S_IROTH, sm5714_r
 int sm5714_create_sysfs(struct class *class)
 {
 	if (class == NULL) {
+#if IS_REACHABLE(CONFIG_CAMERA_VENDER_MCD_V2) && IS_REACHABLE(CONFIG_VIDEO_EXYNOS_PABLO_ISP)
 		class = is_get_camera_class();
 		if (IS_ERR(class)) {
 			pr_err("Failed to get class(camera)!\n");
 			return PTR_ERR(class);
 		}
+#else
+		return -ENODEV;
+#endif
 	}
 
 	camera_flash_dev = device_create(class, NULL, 3, NULL, "flash");

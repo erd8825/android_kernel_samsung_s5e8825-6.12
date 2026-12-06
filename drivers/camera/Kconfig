@@ -1,5 +1,6 @@
 config IS_VENDOR_INTERFACE
 	tristate "Image subsystem vendor interface"
+	depends on VIDEO_EXYNOS_PABLO_ISP
 	default n
 	help
 	  If this config is set, Image subsystem vendor interface module is added
