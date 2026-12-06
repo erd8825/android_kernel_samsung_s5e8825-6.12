@@ -13,6 +13,7 @@
 #include <linux/module.h>
 #include <linux/blk_types.h>
 #include <linux/blkdev.h>
+#include <linux/file.h>
 #include <linux/part_stat.h>
 #include <linux/mmc/card.h>
 
@@ -26,19 +27,14 @@ static struct class *blk_sec_class;
 #include "../drivers/ufs/host/ufs-sec-feature.h"
 #include "../drivers/mmc/core/queue.h"
 
-struct disk_info {
-	/* fields related with target device itself */
-	struct gendisk *gd;
-	struct request_queue *queue;
-};
-
 struct device *blk_sec_dev;
 EXPORT_SYMBOL(blk_sec_dev);
 
 struct workqueue_struct *blk_sec_common_wq;
 EXPORT_SYMBOL(blk_sec_common_wq);
 
-static struct disk_info internal_disk;
+static struct file *internal_disk_file;
+static struct gendisk *internal_disk;
 static unsigned int internal_min_size_mb = 10 * 1024; /* 10GB */
 
 #if IS_ENABLED(CONFIG_BLK_SEC_HCGC)
@@ -83,72 +79,47 @@ static bool is_internal_bdev(struct block_device *bdev)
 	return false;
 }
 
-static struct gendisk *find_internal_disk(void)
+static struct file *find_internal_disk(unsigned int major, int count, int stride)
 {
-	struct block_device *bdev;
-	struct gendisk *gd = NULL;
-	int idx;
-	dev_t devno = MKDEV(0, 0);
+	int i;
 
-	for (idx = 0; idx < MAJOR8_DEV_NUM; idx++) {
-		devno = MKDEV(SCSI_DISK0_MAJOR, SCSI_MINORS * idx);
-		bdev = blkdev_get_no_open(devno);
-		if (!bdev)
+	for (i = 0; i < count; i++) {
+		struct file *file;
+
+		file = bdev_file_open_by_dev(MKDEV(major, i * stride),
+					    BLK_OPEN_READ, NULL, NULL);
+		if (IS_ERR(file))
 			continue;
 
-		if (bdev->bd_disk && is_internal_bdev(bdev))
-			gd = bdev->bd_disk;
+		if (is_internal_bdev(file_bdev(file)))
+			return file;
 
-		blkdev_put_no_open(bdev);
-
-		if (gd)
-			return gd;
-	}
-
-	for (idx = 0; idx < MMC_TARGET_DEV; idx++) {
-		devno = MKDEV(MMC_BLOCK_MAJOR, MMC_MINORS * idx);
-		bdev = blkdev_get_no_open(devno);
-		if (!bdev)
-			continue;
-
-		if (bdev->bd_disk && is_internal_bdev(bdev))
-			gd = bdev->bd_disk;
-
-		blkdev_put_no_open(bdev);
-
-		if (gd)
-			return gd;
+		fput(file);
 	}
 
 	return NULL;
 }
 
-static inline int init_internal_disk_info(void)
-{
-	if (!internal_disk.gd) {
-		internal_disk.gd = find_internal_disk();
-		if (unlikely(!internal_disk.gd)) {
-			pr_err("%s: can't find internal disk\n", __func__);
-			return -ENODEV;
-		}
-		internal_disk.queue = internal_disk.gd->queue;
-	}
+static void blk_sec_find_disk(struct work_struct *work);
+static DECLARE_DELAYED_WORK(find_disk_work, blk_sec_find_disk);
 
-	return 0;
-}
-
-static inline void clear_internal_disk_info(void)
+static void blk_sec_find_disk(struct work_struct *work)
 {
-	internal_disk.gd = NULL;
-	internal_disk.queue = NULL;
+	internal_disk_file = find_internal_disk(SCSI_DISK0_MAJOR,
+					       MAJOR8_DEV_NUM, SCSI_MINORS);
+	if (!internal_disk_file)
+		internal_disk_file = find_internal_disk(MMC_BLOCK_MAJOR,
+						       MMC_TARGET_DEV, MMC_MINORS);
+
+	if (internal_disk_file)
+		WRITE_ONCE(internal_disk, file_bdev(internal_disk_file)->bd_disk);
+	else
+		queue_delayed_work(blk_sec_common_wq, &find_disk_work, HZ);
 }
 
 struct gendisk *blk_sec_internal_disk(void)
 {
-	if (unlikely(!internal_disk.gd))
-		init_internal_disk_info();
-
-	return internal_disk.gd;
+	return READ_ONCE(internal_disk);
 }
 EXPORT_SYMBOL(blk_sec_internal_disk);
 
@@ -216,8 +187,6 @@ static struct kobject *blk_sec_kobj;
 
 static int __init blk_sec_common_init(void)
 {
-	int retval;
-
 #if IS_ENABLED(CONFIG_DRV_SAMSUNG)
 	blk_sec_dev = sec_device_create(NULL, "blk_sec");
 	if (IS_ERR(blk_sec_dev)) {
@@ -250,12 +219,13 @@ static int __init blk_sec_common_init(void)
 	}
 
 	blk_sec_common_wq = create_freezable_workqueue("blk_sec_common");
-
-	retval = init_internal_disk_info();
-	if (retval) {
-		clear_internal_disk_info();
-		pr_err("%s: Can't find internal disk info!", __func__);
+	if (!blk_sec_common_wq) {
+		sysfs_remove_files(blk_sec_kobj, blk_sec_attrs);
+		kobject_put(blk_sec_kobj);
+		goto destroy_device;
 	}
+
+	blk_sec_find_disk(&find_disk_work.work);
 
 	return 0;
 
@@ -280,7 +250,10 @@ static void __exit blk_sec_common_exit(void)
 	sysfs_remove_files(blk_sec_kobj, blk_sec_attrs);
 	kobject_put(blk_sec_kobj);
 
-	clear_internal_disk_info();
+	cancel_delayed_work_sync(&find_disk_work);
+	destroy_workqueue(blk_sec_common_wq);
+	if (internal_disk_file)
+		fput(internal_disk_file);
 }
 
 module_init(blk_sec_common_init);
