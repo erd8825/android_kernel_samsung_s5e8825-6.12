@@ -418,6 +418,7 @@ fimc-is-$(CONFIG_CAMERA_VENDER_DEFAULT) += vendor/default/is-vender.o \
 FULL_CAM_PATH:=$(patsubst %/,%,$(dir $(abspath $(lastword $(MAKEFILE_LIST)))))/..
 
 subdir-ccflags-y := -I$(FULL_CAM_PATH)/camera
+subdir-ccflags-y += -DV4L2_SUBDEV_NAME_SIZE=32
 subdir-ccflags-y += -I$(FULL_CAM_PATH)/camera/include
 subdir-ccflags-y += -I$(FULL_CAM_PATH)/camera/interface
 subdir-ccflags-y += -I$(FULL_CAM_PATH)/camera/hardware
