@@ -129,6 +129,49 @@ static int nr_hpa_exception;
 #define HPA_CHUNK_SIZE  (PAGE_SIZE << HPA_DEFAULT_ORDER)
 #define HPA_PAGE_COUNT(len) (ALIGN(len, HPA_CHUNK_SIZE) / HPA_CHUNK_SIZE)
 #define HPA_MAX_CHUNK_COUNT ((PAGE_SIZE * 2) / sizeof(struct page *))
+#define HPA_MAX_REJECTED_CHUNKS 64
+
+static bool hpa_folio_allowed(struct folio *folio)
+{
+	phys_addr_t start = PFN_PHYS(folio_pfn(folio));
+	phys_addr_t end = start + HPA_CHUNK_SIZE - 1;
+	int i;
+
+	for (i = 0; i < nr_hpa_exception; i++) {
+		if (start <= hpa_exception_areas[i][1] &&
+		    end >= hpa_exception_areas[i][0])
+			return false;
+	}
+	return true;
+}
+
+static int hpa_alloc_folios(struct list_head *folios, unsigned long count)
+{
+	LIST_HEAD(rejected);
+	unsigned int nr_rejected = 0;
+	struct folio *folio, *next;
+
+	while (count && nr_rejected < HPA_MAX_REJECTED_CHUNKS) {
+		folio = folio_alloc(GFP_HIGHUSER | __GFP_NOWARN, HPA_DEFAULT_ORDER);
+		if (!folio)
+			break;
+
+		if (hpa_folio_allowed(folio)) {
+			list_add_tail(&folio->lru, folios);
+			count--;
+		} else {
+			/* Hold rejected folios so the allocator can try other ranges. */
+			list_add_tail(&folio->lru, &rejected);
+			nr_rejected++;
+		}
+	}
+
+	list_for_each_entry_safe(folio, next, &rejected, lru) {
+		list_del(&folio->lru);
+		folio_put(folio);
+	}
+	return count ? -ENOMEM : 0;
+}
 
 static int hpa_compare_folio_list(void *priv, const struct list_head *lru1,
 	const struct list_head *lru2)
@@ -346,25 +389,15 @@ static struct dma_buf *hpa_heap_allocate(struct dma_heap *heap, unsigned long le
 
 	if (nr_pool_chunks < nr_chunks) {
 		const unsigned long nr_pages = nr_chunks - nr_pool_chunks;
-		struct page **pages __free(kfree) =
-		kmalloc_array(nr_pages, sizeof(*pages), GFP_KERNEL);
-		LIST_HEAD(alloc_list);
-
-		if (!pages)
-			TRACE_RETURN_ERR_PTR(op, -ENOMEM);
 
 		TRACE_HEAP_STAGE(op, stage, "allocate/alloc", HPA_CHUNK_SIZE * nr_pages) {
-			ret = alloc_pages_highorder_except(HPA_DEFAULT_ORDER, pages, nr_pages,
-							hpa_exception_areas, nr_hpa_exception);
+			ret = hpa_alloc_folios(&folio_list, nr_pages);
 			stage.err = ret;
 			if (ret) {
 				TRACE_HPA_STAT_FAIL_COUNT(hpa_heap, hpa_alloc_fail_count);
 				goto err_buffer;
 			}
 		}
-
-		folio_list_from_folio_array(nr_pages, (struct folio **)pages, &alloc_list);
-		list_splice_init(&alloc_list, &folio_list);
 	}
 
 	buffer = hpa_dma_buffer_alloc(hpa_heap, size, nr_chunks);
